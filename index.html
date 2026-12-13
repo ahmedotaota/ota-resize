@@ -39,6 +39,12 @@ h2{font-size:26px;line-height:1.4;font-weight:800}
 .btn:focus-visible,video:focus-visible,a:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
 .dl{background:var(--lime);min-height:132px;font-size:27px}.dl:hover{background:#C8F032}
 .note{font-size:16px}
+.prep{margin-top:72px;padding:34px 36px 36px;background:#fff;border:2px solid var(--ink);border-radius:18px}
+.prep p{color:var(--mute);margin-top:4px}
+.prep ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+.prep li{display:block;padding:0;border:0}.prep li::before{content:none}
+.prep li>b{display:block;font-size:20px;line-height:1.5;font-weight:800;color:var(--purple)}.prep li>span{display:block;margin-top:4px;font-size:17px}
+.prep strong{font-weight:800;white-space:nowrap}
 .how{margin-top:72px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
 ol{padding:0;list-style:none;counter-reset:n;margin-top:18px}
 li{counter-increment:n;display:grid;grid-template-columns:40px 1fr;gap:14px;padding:12px 0;border-top:1px solid #CFC4F5}li:first-child{border:0}
@@ -64,7 +70,7 @@ footer h2{color:var(--ink)}
 .go{margin-top:14px;padding:16px 34px;border:2px solid var(--ink);border-radius:14px;background:var(--lime);font-size:22px;font-weight:800;transition:transform .15s}
 .enter:hover .go{transform:translateY(-2px)}.enter:focus-visible{outline:none}.enter:focus-visible .go{outline:3px solid var(--purple);outline-offset:4px}
 [dir=ltr]{unicode-bidi:isolate}
-@media(max-width:760px){.truth{font-size:18px;margin-top:32px}.truth b{font-size:22px;margin-bottom:6px}main{padding:32px 18px 32px}.brand img{width:60px;height:60px}.brand b{font-size:42px}.brand{gap:14px}h1{margin-top:20px}.lead{font-size:18px}.film{margin-top:24px}.act,.how{grid-template-columns:1fr;gap:36px;margin-top:40px}.enter img{width:104px;height:104px}.dl{min-height:84px;font-size:23px}h2{font-size:24px}.brk{display:inline}}
+@media(max-width:760px){.prep{margin-top:40px;padding:24px 20px 26px}.prep ul{grid-template-columns:1fr;gap:20px}.truth{font-size:18px;margin-top:32px}.truth b{font-size:22px;margin-bottom:6px}main{padding:32px 18px 32px}.brand img{width:60px;height:60px}.brand b{font-size:42px}.brand{gap:14px}h1{margin-top:20px}.lead{font-size:18px}.film{margin-top:24px}.act,.how{grid-template-columns:1fr;gap:36px;margin-top:40px}.enter img{width:104px;height:104px}.dl{min-height:84px;font-size:23px}h2{font-size:24px}.brk{display:inline}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}.fb,.ig,.fb svg,.ig svg{animation:none}}
 </style>
 </head>
@@ -95,6 +101,15 @@ footer h2{color:var(--ink)}
 <p class="note">نسخة 1.0.0، للماك والويندوز. افتح الصفحة من الكمبيوتر علشان تسطبها، ومحتاجة فوتوشوب 2023 <span dir="ltr">(24.2)</span> أو أحدث.</p>
 </section>
 </div>
+<section class="prep">
+<h2>قبل ما تدوس Create، جهّز ملفك</h2>
+<p>كل ما ملفك يكون منظم، النتيجة تطلع أحسن وتعديلك بعدها يبقى أقل.</p>
+<ul>
+<li><b>رتّب اللايرات في جروبات</b><span>كل حاجة تخص بعضها في جروب واحد، زي اللوجو لوحده والعنوان لوحده.</span></li>
+<li><b>ادمج الصور المقصوصة</b><span>لو عامل ماسك أو قاصص صورة، اعمل عليها كليك يمين واختار <strong dir="ltr">Convert to Smart Object</strong>.</span></li>
+<li><b>سيب الكلام <span dir="ltr">Text</span></b><span>متحولوش لصورة، علشان تقدر تعدّله في كل مقاس.</span></li>
+</ul>
+</section>
 <div class="how">
 <section><h2>التسطيب</h2><ol>
 <li><span>اقفل الفوتوشوب وفك ضغط الملف.</span></li>
