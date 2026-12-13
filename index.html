@@ -29,6 +29,7 @@ h1{font-size:clamp(34px,5.4vw,60px);line-height:1.3;font-weight:800;margin-top:2
 .film video{display:block;width:100%;aspect-ratio:16/9;background:var(--bg)}
 .film i{position:absolute;width:14px;height:14px;background:var(--lime);border:2px solid var(--ink);border-radius:3px;z-index:1}
 .film i:nth-of-type(1){top:-8px;left:-8px}.film i:nth-of-type(2){top:-8px;right:-8px}.film i:nth-of-type(3){bottom:-8px;left:-8px}.film i:nth-of-type(4){bottom:-8px;right:-8px}
+.truth{margin-top:40px;font-size:21px;color:var(--mute);text-align:center;text-wrap:balance}.truth b{display:block;font-size:27px;line-height:1.5;font-weight:800;color:var(--ink)}
 .act{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:56px;align-items:start}
 h2{font-size:26px;line-height:1.4;font-weight:800}
 .act p{color:var(--mute);margin-top:6px}
@@ -57,7 +58,7 @@ footer h2{color:var(--ink)}
 .fb:hover,.ig:hover{animation:none;background:var(--c);color:#fff}.fb:hover svg,.ig:hover svg{animation:none;color:#fff}
 .snd{position:absolute;top:16px;right:16px;z-index:2;min-height:48px;padding:8px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--lime);color:var(--ink);font:800 17px/1.2 Cab,Alx,sans-serif;cursor:pointer}.snd[hidden]{display:none}
 [dir=ltr]{unicode-bidi:isolate}
-@media(max-width:760px){main{padding:32px 18px 32px}.brand img{width:60px;height:60px}.brand b{font-size:42px}.brand{gap:14px}h1{margin-top:20px}.lead{font-size:18px}.film{margin-top:24px}.act,.how{grid-template-columns:1fr;gap:36px;margin-top:40px}.snd{top:10px;right:10px;min-height:44px;font-size:15px;padding:6px 14px}.dl{min-height:84px;font-size:23px}h2{font-size:24px}.brk{display:inline}}
+@media(max-width:760px){.truth{font-size:18px;margin-top:32px}.truth b{font-size:22px;margin-bottom:6px}main{padding:32px 18px 32px}.brand img{width:60px;height:60px}.brand b{font-size:42px}.brand{gap:14px}h1{margin-top:20px}.lead{font-size:18px}.film{margin-top:24px}.act,.how{grid-template-columns:1fr;gap:36px;margin-top:40px}.snd{top:10px;right:10px;min-height:44px;font-size:15px;padding:6px 14px}.dl{min-height:84px;font-size:23px}h2{font-size:24px}.brk{display:inline}}
 @media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}.fb,.ig,.fb svg,.ig svg{animation:none}}
 </style>
 </head>
@@ -68,6 +69,7 @@ footer h2{color:var(--ink)}
 <p class="lead">بلاجن فوتوشوب مجاني، بيعمل مقاسات السوشيال ميديا كلها في ملف واحد. كل مقاس في أرت بورد لوحده، وطبقاتك زي ما هي.</p>
 </header>
 <div class="film"><i></i><i></i><i></i><i></i><video src="assets/film.mp4" poster="assets/poster.jpg" controls muted loop playsinline preload="metadata" aria-label="فيديو يوضح البلاجن وهي بتعمل 5 مقاسات من تصميم واحد"></video><button class="snd" type="button" hidden>شغّل الصوت</button></div>
+<p class="truth"><b>البلاجن مش هتعمل الريسايز كامل لوحدها، لازم لمستك الفنية كمصمم.</b> هدفها توفر وقتك: ترصّلك المقاسات كلها، وإنت تظبط التفاصيل.</p>
 <div class="act">
 <section>
 <h2>اعمل فولو علشان تلحق النسخة الجديدة</h2>
