@@ -40,6 +40,14 @@ h2{font-size:26px;line-height:1.4;font-weight:800}
 .dl{background:var(--lime);min-height:132px;font-size:27px}.dl:hover{background:#C8F032}
 .note{font-size:16px}
 .prep{margin-top:72px;padding:34px 36px 36px;background:#fff;border:2px solid var(--ink);border-radius:18px}
+.prep{position:relative}.prep>:not(.sel){position:relative;z-index:1}
+/* a Photoshop-style selection box steps from tip to tip */
+.sel{position:absolute;left:0;top:0;border:2px solid var(--purple);background:#F3FDCB;opacity:0;transition:left .55s cubic-bezier(.3,1.35,.5,1),top .55s cubic-bezier(.3,1.35,.5,1),width .55s cubic-bezier(.3,1.35,.5,1),height .55s cubic-bezier(.3,1.35,.5,1),opacity .3s}
+.sel.on{opacity:1}
+.sel i{position:absolute;width:13px;height:13px;background:var(--lime);border:2px solid var(--ink);border-radius:3px}
+.sel i:nth-child(1){left:-8px;top:-8px}.sel i:nth-child(2){right:-8px;top:-8px}.sel i:nth-child(3){left:-8px;bottom:-8px}.sel i:nth-child(4){right:-8px;bottom:-8px}
+@keyframes arrive{0%{transform:translateY(36px) scale(.96)}60%{transform:translateY(-6px) scale(1.012)}100%{transform:none}}
+.prep.in{animation:arrive .7s cubic-bezier(.2,.8,.3,1)}
 .prep p{color:var(--mute);margin-top:4px}
 .prep ul{list-style:none;margin:24px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
 .prep li{display:block;padding:0;border:0}.prep li::before{content:none}
@@ -109,6 +117,7 @@ footer h2{color:var(--ink)}
 <li><b>ادمج الصور المقصوصة</b><span>لو عامل ماسك أو قاصص صورة، اعمل عليها كليك يمين واختار <strong dir="ltr">Convert to Smart Object</strong>.</span></li>
 <li><b>سيب الكلام <span dir="ltr">Text</span></b><span>متحولوش لصورة، علشان تقدر تعدّله في كل مقاس.</span></li>
 </ul>
+<div class="sel" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
 </section>
 <div class="how">
 <section><h2>التسطيب</h2><ol>
@@ -141,5 +150,21 @@ const play=()=>{v.muted=false;v.loop=false;return v.play()};
 play().then(open).catch(()=>{go.focus({preventScroll:true})});
 go.addEventListener('click',()=>{v.currentTime=0;play().catch(()=>{v.muted=true;v.play().catch(()=>{})});open()});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){away=!v.paused;v.pause()}else if(away)v.play().catch(()=>{})});
+// The tips card: it bounces in, then the selection box moves over the three tips in reading order.
+// It runs only while the card is on screen, and waits while the pointer is on the card.
+(()=>{const card=document.querySelector('.prep'),sel=card.querySelector('.sel'),tips=[...card.querySelectorAll('li')];
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+let n=0,timer=0,hold=false;
+const place=()=>{const narrow=innerWidth<=760,px=narrow?10:14,py=narrow?8:12,t=tips[n];
+// layout boxes, so the bounce of the card does not skew them
+const x=t.offsetLeft+t.offsetParent.offsetLeft*(t.offsetParent!==card),y=t.offsetTop+t.offsetParent.offsetTop*(t.offsetParent!==card);
+sel.style.left=x-px+'px';sel.style.top=y-py+'px';sel.style.width=t.offsetWidth+2*px+'px';sel.style.height=t.offsetHeight+2*py+'px';sel.classList.add('on')};
+const step=()=>{if(hold)return;n=(n+1)%tips.length;place()};
+new IntersectionObserver(([e])=>{clearInterval(timer);if(!e.isIntersecting){sel.classList.remove('on');return}
+card.classList.add('in');n=0;
+// the box appears in place on the first tip; only the later moves glide
+sel.style.transition='opacity .3s';place();sel.offsetWidth;requestAnimationFrame(()=>requestAnimationFrame(()=>{sel.style.transition=''}));timer=setInterval(step,2400)},{threshold:.35}).observe(card);
+card.addEventListener('pointerenter',e=>{hold=e.pointerType==='mouse'});card.addEventListener('pointerleave',()=>{hold=false});
+addEventListener('resize',()=>{if(sel.classList.contains('on'))place()})})();
 </script>
 </body></html>
