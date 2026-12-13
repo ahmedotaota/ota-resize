@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256"><title>OTA Resize — Tomato mascot icon</title><g id="icon">
+<rect x="4" y="4" width="248" height="248" rx="56" fill="#7045F5" stroke="#191824" stroke-width="8"/>
+<g id="resize-guides" stroke="#DFFF36" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M36 65V36H65 M191 36H220V65 M220 191V220H191 M65 220H36V191"/>
+</g>
+<g id="tomato" stroke="#191824" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<path fill="#FF5145" d="M128 81C101 62 70 76 56 101C37 135 51 178 81 195C96 204 112 207 128 205C144 207 160 204 175 195C205 178 219 135 200 101C186 76 155 62 128 81Z"/>
+<path fill="#A6F14B" d="M128 95C116 90 102 84 88 69C106 69 117 71 125 77C121 64 126 49 137 40C144 55 143 68 137 77C149 70 162 70 176 73C162 87 145 92 128 95Z"/>
+<path fill="none" stroke="#FFB7A8" stroke-width="6" d="M72 105Q79 94 91 91"/>
+<g id="sunglasses" transform="rotate(-9 128 132)">
+<path fill="#191824" d="M61 116Q89 108 120 116L117 136Q114 151 97 153L86 153Q70 152 66 137Z M136 116Q167 108 195 116L190 137Q186 152 170 153L159 153Q142 151 139 136Z"/>
+<path fill="none" d="M120 121Q128 115 136 121 M57 117L65 120 M192 120L199 117"/>
+<path stroke="#FFFFFF" stroke-width="6" d="M87 143L101 122 M161 143L175 122"/>
+</g>
+<path fill="none" d="M112 170Q128 184 148 164"/>
+</g>
+<g id="handles" fill="#DFFF36" stroke="#191824" stroke-width="4">
+<rect x="28" y="28" width="16" height="16" rx="3"/><rect x="212" y="28" width="16" height="16" rx="3"/><rect x="28" y="212" width="16" height="16" rx="3"/><rect x="212" y="212" width="16" height="16" rx="3"/>
+</g></g></svg>
