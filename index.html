@@ -36,7 +36,6 @@ h2{font-size:26px;line-height:1.4;font-weight:800}
 .btn{display:flex;align-items:center;justify-content:center;gap:12px;min-height:60px;padding:12px 22px;border-radius:14px;border:2px solid var(--ink);background:#fff;font-weight:800;font-size:19px;text-decoration:none;transition:transform .15s,background .15s}
 .btn svg{width:26px;height:26px;flex:none}.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
 .btn:focus-visible,video:focus-visible,a:focus-visible{outline:3px solid var(--purple);outline-offset:3px}
-.fb:hover{background:#E3EDFF}.ig:hover{background:#FFE4EE}
 .dl{background:var(--lime);min-height:132px;font-size:27px}.dl:hover{background:#C8F032}
 .note{font-size:16px}
 .how{margin-top:72px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
@@ -45,11 +44,21 @@ li{counter-increment:n;display:grid;grid-template-columns:40px 1fr;gap:14px;padd
 li::before{content:counter(n);font-weight:800;font-size:26px;line-height:1.2;color:var(--purple)}
 li b{font-weight:800}
 li [dir=ltr]{white-space:nowrap}.brk{display:none}
-footer{margin-top:72px;padding-top:24px;border-top:1px solid #CFC4F5;display:flex;flex-wrap:wrap;gap:8px 28px;justify-content:space-between;font-size:16px;color:var(--mute)}
-footer a{display:inline-block;padding:6px 0}
+footer{margin-top:72px;padding-top:36px;border-top:1px solid #CFC4F5;text-align:center;font-size:16px;color:var(--mute)}
+footer h2{color:var(--ink)}
+.social{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:16px 0 36px;direction:ltr}
+.social a{display:flex;align-items:center;min-height:46px;padding:6px 22px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font-weight:800;font-size:17px;text-decoration:none;transition:background .15s,color .15s}
+.social a:hover{background:var(--c);color:#fff}
+.dua{font-size:20px;color:var(--ink);margin-bottom:10px}.dua b{white-space:nowrap;font-weight:800;color:var(--purple)}
+/* the follow buttons light up in turn, in their own colour */
+@keyframes glow{0%,46%,100%{background:#fff;color:var(--ink);box-shadow:0 0 0 0 transparent}8%,38%{background:var(--c);color:#fff;box-shadow:0 0 26px 2px var(--c)}}
+@keyframes icon{0%,46%,100%{color:var(--c)}8%,38%{color:#fff}}
+.fb,.ig{animation:glow 3s ease-in-out infinite}.fb svg,.ig svg{color:var(--c);animation:icon 3s ease-in-out infinite}.fb{--c:#1877F2}.ig{--c:#D62A67}.ig,.ig svg{animation-delay:1.5s}
+.fb:hover,.ig:hover{animation:none;background:var(--c);color:#fff}.fb:hover svg,.ig:hover svg{animation:none;color:#fff}
+.snd{position:absolute;top:16px;right:16px;z-index:2;min-height:48px;padding:8px 18px;border:2px solid var(--ink);border-radius:12px;background:var(--lime);color:var(--ink);font:800 17px/1.2 Cab,Alx,sans-serif;cursor:pointer}.snd[hidden]{display:none}
 [dir=ltr]{unicode-bidi:isolate}
-@media(max-width:760px){main{padding:32px 18px 32px}.brand img{width:60px;height:60px}.brand b{font-size:42px}.brand{gap:14px}h1{margin-top:20px}.lead{font-size:18px}.film{margin-top:24px}.act,.how{grid-template-columns:1fr;gap:36px;margin-top:40px}.dl{min-height:84px;font-size:23px}h2{font-size:24px}.brk{display:inline}}
-@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}}
+@media(max-width:760px){main{padding:32px 18px 32px}.brand img{width:60px;height:60px}.brand b{font-size:42px}.brand{gap:14px}h1{margin-top:20px}.lead{font-size:18px}.film{margin-top:24px}.act,.how{grid-template-columns:1fr;gap:36px;margin-top:40px}.snd{top:10px;right:10px;min-height:44px;font-size:15px;padding:6px 14px}.dl{min-height:84px;font-size:23px}h2{font-size:24px}.brk{display:inline}}
+@media(prefers-reduced-motion:reduce){.btn{transition:none}.btn:hover{transform:none}.fb,.ig,.fb svg,.ig svg{animation:none}}
 </style>
 </head>
 <body><main>
@@ -58,14 +67,14 @@ footer a{display:inline-block;padding:6px 0}
 <h1>تصميم واحد،<br class="brk"> كل المقاسات.</h1>
 <p class="lead">بلاجن فوتوشوب مجاني، بيعمل مقاسات السوشيال ميديا كلها في ملف واحد. كل مقاس في أرت بورد لوحده، وطبقاتك زي ما هي.</p>
 </header>
-<div class="film"><i></i><i></i><i></i><i></i><video src="assets/film.mp4" poster="assets/poster.jpg" controls muted loop playsinline preload="metadata" aria-label="فيديو يوضح البلاجن وهي بتعمل 5 مقاسات من تصميم واحد"></video></div>
+<div class="film"><i></i><i></i><i></i><i></i><video src="assets/film.mp4" poster="assets/poster.jpg" controls muted loop playsinline preload="metadata" aria-label="فيديو يوضح البلاجن وهي بتعمل 5 مقاسات من تصميم واحد"></video><button class="snd" type="button" hidden>شغّل الصوت</button></div>
 <div class="act">
 <section>
 <h2>اعمل فولو علشان تلحق النسخة الجديدة</h2>
 <p>أي تحديث أو أداة جديدة هتنزل هناك الأول.</p>
 <div class="btns">
-<a class="btn fb" href="https://www.facebook.com/ahmedibrahem.ali" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1877F2"/><path fill="#fff" d="M13.4 24v-8.6h2.9l.5-3.5h-3.4V9.700c0-1 .5-1.900 2-1.900h1.500V4.900s-1.400-.2-2.700-.2c-2.800 0-4.500 1.700-4.500 4.700v2.500H6.600v3.500h3.100V24z"/></svg>فولو على فيسبوك</a>
-<a class="btn ig" href="https://www.instagram.com/ahmed_ota/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="#D62A67" stroke-width="2.2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.700"/><circle cx="17.600" cy="6.400" r="1.200" fill="#D62A67" stroke="none"/></svg>فولو على إنستجرام</a>
+<a class="btn fb" href="https://www.facebook.com/ahmedibrahem.ali" target="_blank" rel="noopener"><svg viewBox="1.500 4.200 20 20" aria-hidden="true"><path fill="currentColor" d="M13.4 24v-8.6h2.9l.5-3.5h-3.4V9.700c0-1 .5-1.900 2-1.900h1.500V4.900s-1.400-.2-2.700-.2c-2.800 0-4.500 1.700-4.500 4.700v2.500H6.600v3.500h3.100V24z"/></svg>فولو على فيسبوك</a>
+<a class="btn ig" href="https://www.instagram.com/ahmed_ota/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.700"/><circle cx="17.600" cy="6.400" r="1.200" fill="currentColor" stroke="none"/></svg>فولو على إنستجرام</a>
 </div>
 </section>
 <section>
@@ -85,7 +94,28 @@ footer a{display:inline-block;padding:6px 0}
 <li><span>اختار المقاسات من 33 مقاس جاهز، أو اكتب مقاسك.</span></li>
 <li><span>دوس <b>Create artboards</b>، وحط لمساتك الأخيرة.</span></li></ol></section>
 </div>
-<footer><span>صدقة جارية على روح والدي، الله يرحمه.</span><a href="https://www.behance.net/ahmedota" target="_blank" rel="noopener" dir="ltr">Made by OTA</a></footer>
+<footer>
+<h2>تواصل معايا</h2>
+<nav class="social" aria-label="لينكات التواصل">
+<a style="--c:#1769FF" href="https://www.behance.net/ahmedota" target="_blank" rel="noopener">Behance</a>
+<a style="--c:#1877F2" href="https://www.facebook.com/ahmedibrahem.ali" target="_blank" rel="noopener">Facebook</a>
+<a style="--c:#D62A67" href="https://www.instagram.com/ahmed_ota/" target="_blank" rel="noopener">Instagram</a>
+<a style="--c:#0B7A3B" href="https://wa.me/201008981631" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+<p class="dua">صدقة جارية على روح والدي <b>إبراهيم جمال</b>، الله يرحمه.</p>
+<span dir="ltr">Made by OTA</span>
+</footer>
 </main>
-<script>const v=document.querySelector('video');if(!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{});</script>
+<script>
+// Open with the music on. Browsers usually refuse sound before the visitor touches the page:
+// then the film plays muted and the sound comes in with the first tap anywhere.
+const v=document.querySelector('video'),btn=document.querySelector('.snd'),EV=['click','keydown'];
+const done=()=>{btn.hidden=true;EV.forEach(e=>removeEventListener(e,first,true))};
+const withSound=async()=>{v.muted=false;v.loop=false;try{await v.play();done();return true}catch(e){v.muted=true;v.loop=true;return false}};
+function first(e){if(e.target===v)return;if(e.target!==btn&&e.target.closest&&e.target.closest('a'))return;if(v.currentTime>1)v.currentTime=0;withSound()}
+v.addEventListener('volumechange',()=>{if(!v.muted)done()});
+(async()=>{if(await withSound())return;btn.hidden=false;EV.forEach(e=>addEventListener(e,first,true));
+ if(!matchMedia('(prefers-reduced-motion:reduce)').matches)v.play().catch(()=>{})})();
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&!v.muted)v.pause()});
+</script>
 </body></html>
